@@ -3,7 +3,7 @@
 timeout 兜底、acpx 启动与状态判定。不再手动拼接 acpx 命令。
 
 用法:
-  python3 delegate.py --endpoint iship/codex --kind codex --model MiniMax-M3 \
+  python3 delegate.py --endpoint example-host/codex --kind codex --model MiniMax-M3 \
       --cwd /path --permission read-only --timeout 600 --slug my-task \
       --reason "使用者点名 codex" -- prompt 文本
   python3 delegate.py ... --smoke        # 用标准冒烟 prompt
@@ -64,7 +64,7 @@ def kill_run(run_id: str) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="受控委派单入口（run 目录 + timeout + 状态判定）")
-    p.add_argument("--endpoint", required=False, help="Host/Kind，如 iship/codex")
+    p.add_argument("--endpoint", required=False, help="Host/Kind，如 example-host/codex")
     p.add_argument("--kind", required=False, help="acpx 子命令名")
     p.add_argument("--model", default=None, help="模型 id；缺省不传 --model")
     p.add_argument("--cwd", required=False)
