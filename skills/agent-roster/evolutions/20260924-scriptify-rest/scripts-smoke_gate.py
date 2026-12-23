@@ -59,7 +59,7 @@ def trace_hits(kind: str, model: str | None) -> list[str]:
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="冒烟门禁裁决（确定性）")
-    p.add_argument("endpoint", help="host/kind，如 iship/codex")
+    p.add_argument("endpoint", help="host/kind，如 example-host/codex")
     p.add_argument("model", nargs="?", default=None, help="模型 id；缺省只看该 kind 有无任何 L3 成功记录")
     args = p.parse_args(argv)
 

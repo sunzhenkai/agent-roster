@@ -6,11 +6,11 @@
   read-only-by-default 与 acpx 门禁未触碰。既有 4 条 regression（含上轮 prompt-result-by-event-id）
   涉及的判定逻辑未改。
 - 模式（全部真实样本实测，非合成）：
-  smoke_gate：iship/codex+MiniMax-M3 → skip（命中画像 L3 行与今日 trace）；deepseek-v4 → required 并给出命令。
+  smoke_gate：example-host/codex+MiniMax-M3 → skip（命中画像 L3 行与今日 trace）；deepseek-v4 → required 并给出命令。
   retry_check：done run（smoke-codex）→ 第 4 项 ❌ retry-blocked；失败 run（smoke-opencode）→ 四项全过 retry-allowed。
   collect_handoff：done run 写出 handoff 并回填 status.json handoff_paths；timed-out run 拒绝（exit 1）；
   未闭合 <think> 全文在 think 内时不误删（退回原文）。
-  probe --write：真实回填 iship/codex.md——首轮暴露缺陷（新 L1 行挤掉 L3 冒烟依据记录），
+  probe --write：真实回填 example-host/codex.md——首轮暴露缺陷（新 L1 行挤掉 L3 冒烟依据记录），
   修正为 L3 永不被挤掉后复测通过。
   promotion_check：真实 traces → 无达门槛（正确）；合成两条同理由 trace → 检出并打印提案草稿（双向验证）。
   delegate --kill：ProcessLookupError 分支（进程已退）与 SIGTERM→SIGKILL 分支（合成进程组）均实测。
