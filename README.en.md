@@ -64,4 +64,4 @@ The default executor is [acpx](https://acpx.sh) — a headless command-line clie
 
 ## License
 
-MIT
+[MITNC-1.1](LICENSE)

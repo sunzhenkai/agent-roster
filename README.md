@@ -64,4 +64,4 @@ python3 skills/agent-roster/scripts/probe_endpoints.py --render    # 输出可�
 
 ## License
 
-MIT
+[MITNC-1.1](LICENSE)
